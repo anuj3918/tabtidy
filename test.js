@@ -1,6 +1,6 @@
 // Run: node test.js
 const assert = require('assert');
-const { getSortKey, compareTabs } = require('./sortkey.js');
+const { getSortKey, compareUrls } = require('./sortkey.js');
 
 assert.deepStrictEqual(getSortKey('https://docs.google.com/document/d/1'), ['google.com', 'docs', 'document']);
 assert.deepStrictEqual(getSortKey('https://www.google.com/search?q=x'), ['google.com', '', 'search']);
@@ -18,7 +18,7 @@ const urls = [
   'https://docs.google.com/spreadsheets/d/c',
   'https://docs.google.com/document/d/d',
 ];
-const sorted = urls.map(url => ({ url })).sort(compareTabs).map(t => t.url);
+const sorted = [...urls].sort(compareUrls);
 assert.deepStrictEqual(sorted, [
   'https://github.com/anuj3918/tabtidy',
   'https://www.google.com/search?q=x',

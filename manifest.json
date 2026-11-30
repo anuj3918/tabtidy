@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "TabTidy",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Click once to group tabs by site, subdomain and section (e.g. Google Docs vs Sheets).",
   "permissions": ["tabs"],
   "background": {
