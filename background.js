@@ -5,7 +5,8 @@ async function sortTabs(windowId) {
   const pinned = tabs.filter(t => t.pinned);
   const sortable = tabs.filter(t => !t.pinned);
 
-  sortable.sort(compareTabs);
+  // tab.url is only populated because of the "tabs" permission in manifest.json
+  sortable.sort((a, b) => compareUrls(a.url, b.url));
 
   const start = pinned.length;
   for (let i = 0; i < sortable.length; i++) {

@@ -17,7 +17,8 @@ document.getElementById('sortBtn').addEventListener('click', async () => {
     const sortable = tabs.filter(t => !t.pinned);
 
     // Group by base domain, then subdomain, then first path segment; special-scheme tabs last
-    sortable.sort(compareTabs);
+    // tab.url is only populated because of the "tabs" permission in manifest.json
+    sortable.sort((a, b) => compareUrls(a.url, b.url));
 
     // Move each sortable tab to its new index (after pinned tabs)
     const startIndex = pinned.length;

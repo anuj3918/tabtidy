@@ -27,9 +27,10 @@ function getSortKey(url) {
   return [base, sub, segment.toLowerCase()];
 }
 
-function compareTabs(a, b) {
-  const ka = getSortKey(a.url);
-  const kb = getSortKey(b.url);
+// Takes URLs, not tabs: callers read tab.url themselves (needs the "tabs" permission).
+function compareUrls(urlA, urlB) {
+  const ka = getSortKey(urlA);
+  const kb = getSortKey(urlB);
   if (ka === null && kb === null) return 0;
   if (ka === null) return 1;
   if (kb === null) return -1;
@@ -40,4 +41,4 @@ function compareTabs(a, b) {
   return 0;
 }
 
-if (typeof module !== 'undefined') module.exports = { getSortKey, compareTabs };
+if (typeof module !== 'undefined') module.exports = { getSortKey, compareUrls };
